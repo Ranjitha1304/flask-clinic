@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mt-5">
+    <h1>Welcome to Clinic Appointment Booking</h1>
+    <p>Book appointments with doctors easily</p>
+    {% if not session.get('user_name') %}
+    <a href="{{ url_for('register') }}" class="btn btn-success">Get Started</a>
+    {% endif %}
+</div>
+{% endblock %}

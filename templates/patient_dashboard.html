@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Patient Dashboard</h3>
+<div class="row">
+  <div class="col-md-6">
+    <h5>Book Appointment</h5>
+    <ul class="list-group">
+      {% for doctor in doctors %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          Dr. {{ doctor.name }}
+          {% set booked=False %}
+          {% for appt in appointments %}
+            {% if appt.doctor_name == doctor.name and appt.status != 'Cancelled' %}
+              {% set booked=True %}
+            {% endif %}
+          {% endfor %}
+          {% if booked %}
+            <span class="badge bg-warning text-dark">{{ appt.status }}</span>
+          {% else %}
+            <a href="{{ url_for('book_appointment', doctor_id=doctor.id) }}" class="btn btn-sm btn-primary">Book</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="col-md-6">
+    <h5>Your Appointments</h5>
+    <table class="table table-bordered">
+      <tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+      {% for appt in appointments %}
+        <tr>
+          <td>{{ appt.doctor_name }}</td>
+          <td>{{ appt.date }}</td>
+          <td>{{ appt.time }}</td>
+          <td>{{ appt.status }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

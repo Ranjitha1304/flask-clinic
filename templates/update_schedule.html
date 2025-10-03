@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Update Working Hours</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label>Start Time</label>
+    <input type="time" name="start_time" class="form-control" value="{{ doctor.start_time }}" required>
+  </div>
+  <div class="mb-3">
+    <label>End Time</label>
+    <input type="time" name="end_time" class="form-control" value="{{ doctor.end_time }}" required>
+  </div>
+  <button class="btn btn-primary">Update Schedule</button>
+</form>
+{% endblock %}

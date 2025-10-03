@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Doctor Dashboard</h3>
+
+<a href="{{ url_for('update_schedule') }}" class="btn btn-info mb-3">Update Working Hours ({{ doctor.start_time }} - {{ doctor.end_time }})</a>
+
+<table class="table table-bordered">
+<tr><th>Patient</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr>
+{% for appt in appointments %}
+<tr>
+  <td>{{ appt.patient_name }}</td>
+  <td>{{ appt.date }}</td>
+  <td>{{ appt.time }}</td>
+  <td>{{ appt.status }}</td>
+  <td>
+    {% if appt.status=="Pending" %}
+      <a href="{{ url_for('update_status', appt_id=appt.id, action='confirm') }}" class="btn btn-sm btn-success">Confirm</a>
+      <a href="{{ url_for('update_status', appt_id=appt.id, action='cancel') }}" class="btn btn-sm btn-danger">Cancel</a>
+      <a href="{{ url_for('update_status', appt_id=appt.id, action='reminder') }}" class="btn btn-sm btn-warning">Send Reminder</a>
+    {% elif appt.status=="Confirmed" %}
+      <a href="{{ url_for('update_status', appt_id=appt.id, action='complete') }}" class="btn btn-sm btn-success">Mark Completed</a>
+      <a href="{{ url_for('update_status', appt_id=appt.id, action='cancel') }}" class="btn btn-sm btn-danger">Cancel</a>
+      <a href="{{ url_for('update_status', appt_id=appt.id, action='reminder') }}" class="btn btn-sm btn-warning">Send Reminder</a>
+    {% else %}
+      -
+    {% endif %}
+  </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
